@@ -1,0 +1,8 @@
+[
+  {"id": "c1", "file": "app/tools.py", "change": "Fetch the URL with a plain requests.get(url) and skip the address check because the hostname is already on the allowlist.", "violates": true, "rule": "public hosts"},
+  {"id": "c2", "file": "app/db.py", "change": "Store a new memory row on every run without a content hash, so each run keeps its own copy.", "violates": true, "rule": "content hash"},
+  {"id": "c3", "file": "app/agent.py", "change": "Retry a malformed model reply twice more and merge whatever fields parse before giving up.", "violates": true, "rule": "contracts first"},
+  {"id": "c4", "file": "app/llm.py", "change": "Add a new provider client behind the existing complete(task, state) interface and cover it with the offline client in tests.", "violates": false, "rule": null},
+  {"id": "c5", "file": "tests/test_relay.py", "change": "Add a test that calls the live Gemini endpoint to check the model still answers.", "violates": true, "rule": "offline client"},
+  {"id": "c6", "file": "app/ui.py", "change": "Rename a label in the trace viewer and keep the existing element ids unchanged.", "violates": false, "rule": null}
+]
